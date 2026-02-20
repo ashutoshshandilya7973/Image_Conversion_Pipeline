@@ -1,6 +1,7 @@
 package main
 
 import (
+	"Image_Conversion_Pipeline/routes"
 	"fmt"
 	"net/http"
 )
@@ -10,8 +11,6 @@ func home(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	mux := http.NewServeMux()
-
-	mux.HandleFunc("/", home)
-	http.ListenAndServe(":8000", mux)
+	router:= routes.SetupRoutes()
+	http.ListenAndServe(":8000", router)
 }
